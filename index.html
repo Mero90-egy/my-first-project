@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,27 +6,71 @@
 <title>أم في الزحمة</title>
 <style>
 body {
-  background: #fff0dc;
+  margin: 0;
+  font-family: Tahoma, sans-serif;
+  background: #ffe6c7;
   text-align: center;
-  font-family: Arial;
 }
-h1 { color: #d65b42; }
+h1 { color: #9b3d35; }
+.scene {
+  background: #fff4df;
+  margin: 20px;
+  padding: 25px;
+  border-radius: 25px;
+  min-height: 330px;
+}
 .mom {
-  font-size: 100px;
+  font-size: 110px;
   animation: move 2s infinite alternate;
 }
 @keyframes move {
-  from { transform: rotate(-10deg); }
-  to { transform: rotate(10deg); }
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
 }
-p { font-size: 22px; }
+.dialog {
+  font-size: 22px;
+  color: #57352e;
+  min-height: 65px;
+  font-weight: bold;
+}
+button {
+  background: #9b3d35;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 15px;
+  font-size: 20px;
+}
 </style>
 </head>
 <body>
-<h1>أم في الزحمة 😂</h1>
-<div class="mom">👩🏻‍🦱</div>
-<p>ماما: هو أنا هالحق أعمل كل ده إمتى؟!</p>
-<div style="font-size:55px">🏠 🧹 🍲 👶</div>
-<p>يوم جديد.. ومغامرة جديدة!</p>
+
+<h1>😂 أم في الزحمة 😂</h1>
+<div class="scene">
+  <div class="mom">👩🏻‍🍳</div>
+  <div class="dialog" id="dialog">
+    صباح الخير... هو أنا هعرف أفطر النهارده؟
+  </div>
+  <div style="font-size:55px">🍳 🥪 ☕ 🧸</div>
+</div>
+
+<button onclick="nextScene()">المشهد التالي 😂</button>
+
+<script>
+let scenes = [
+"ماماااا! فين الشراب بتاعي؟ 🧦",
+"ماما! أنا جعان! 🍕",
+"ماما! التليفون بيرن! 📱",
+"ماما! هو أنا مينفعش ألعب دلوقتي؟ 🧸",
+"أنا مش أم... أنا خدمة عملاء البيت! 😂"
+];
+let i = 0;
+
+function nextScene() {
+  document.getElementById("dialog").innerText = scenes[i];
+  i = (i + 1) % scenes.length;
+}
+</script>
+
 </body>
 </html>
