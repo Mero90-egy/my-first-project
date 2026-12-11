@@ -2,75 +2,87 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أم في الزحمة</title>
-<style>
-body {
-  margin: 0;
-  font-family: Tahoma, sans-serif;
-  background: #ffe6c7;
-  text-align: center;
-}
-h1 { color: #9b3d35; }
-.scene {
-  background: #fff4df;
-  margin: 20px;
-  padding: 25px;
-  border-radius: 25px;
-  min-height: 330px;
-}
-.mom {
-  font-size: 110px;
-  animation: move 2s infinite alternate;
-}
-@keyframes move {
-  from { transform: rotate(-5deg); }
-  to { transform: rotate(5deg); }
-}
-.dialog {
-  font-size: 22px;
-  color: #57352e;
-  min-height: 65px;
-  font-weight: bold;
-}
-button {
-  background: #9b3d35;
-  color: white;
-  border: none;
-  padding: 15px 30px;
-  border-radius: 15px;
-  font-size: 20px;
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>أم في الزحمة - استوديو الفيلم</title>
+<meta name="description" content="استوديو بسيط يحرّك صورة أم في الزحمة: كاميرا، مشاهد، حوار، معاينة، وحفظ، ويشتغل على الموبايل وعلى GitHub Pages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<h1>😂 أم في الزحمة 😂</h1>
-<div class="scene">
-  <div class="mom">👩🏻‍🍳</div>
-  <div class="dialog" id="dialog">
-    صباح الخير... هو أنا هعرف أفطر النهارده؟
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🎬</span>
+    <div>
+      <h1>استوديو أم في الزحمة</h1>
+      <p class="tag">حرّكي صورتك: كاميرا ومشاهد وحوار</p>
+    </div>
   </div>
-  <div style="font-size:55px">🍳 🥪 ☕ 🧸</div>
-</div>
+  <button id="btnPlay" class="play">▶ شغّل الفيلم</button>
+</header>
 
-<button onclick="nextScene()">المشهد التالي 😂</button>
+<main class="wrap">
+  <section class="stagecol">
+    <div class="stagebox">
+      <div class="frame" id="frame">
+        <img id="art" src="hero.jpg" alt="أم في الزحمة: الأم في الجلباب الوردي وأطفالها الأربعة حولها">
+        <div class="vig"></div>
+        <div id="bubble" class="bubble"></div>
+      </div>
+    </div>
+    <div id="subtitle" class="subtitle" aria-live="polite"></div>
+    <p class="hint">الكاميرا بتتحرك على صورتك، والفقاعة بتنزل فوق اللي بيتكلم. اختاري الكادر والحوار من تحت.</p>
 
-<script>
-let scenes = [
-"ماماااا! فين الشراب بتاعي؟ 🧦",
-"ماما! أنا جعان! 🍕",
-"ماما! التليفون بيرن! 📱",
-"ماما! هو أنا مينفعش ألعب دلوقتي؟ 🧸",
-"أنا مش أم... أنا خدمة عملاء البيت! 😂"
-];
-let i = 0;
+    <div class="stripbar"><div id="strip" class="strip"></div></div>
+    <div class="scenebar">
+      <button id="btnRight" class="mini" title="قدّمي المشهد">›</button>
+      <button id="btnLeft" class="mini" title="أخّري المشهد">‹</button>
+      <button id="btnDelScene" class="mini del" title="امسحي المشهد">🗑</button>
+      <span class="sceneNo">مشهد <b id="sceneNo">1</b></span>
+    </div>
+  </section>
 
-function nextScene() {
-  document.getElementById("dialog").innerText = scenes[i];
-  i = (i + 1) % scenes.length;
-}
-</script>
+  <section class="panel">
+    <nav class="tabs">
+      <button class="tab on" data-tab="cam">الكادر</button>
+      <button class="tab" data-tab="dialog">الحوار</button>
+    </nav>
 
+    <div id="pane-cam" class="pane on">
+      <p class="label">الكاميرا على فين؟</p>
+      <div id="frameBar" class="opts"></div>
+      <p class="sublabel">الكاميرا بتعمل إيه؟</p>
+      <div id="moveBar" class="opts"></div>
+      <p class="label">مدة المشهد: <b id="durVal">4.0 ث</b></p>
+      <input id="durInput" type="range" min="2000" max="12000" step="500">
+      <p class="hint">الكادر بيكبّر جزء من الصورة، والحركة هي اللي بتخلي المشهد مش صورة ثابتة.</p>
+    </div>
+
+    <div id="pane-dialog" class="pane">
+      <p class="label">مين بيتكلم؟</p>
+      <div id="whoBar" class="opts"></div>
+      <p class="label">الجملة</p>
+      <textarea id="lineInput" rows="3" placeholder="اكتبي الجملة هنا..."></textarea>
+      <p class="hint">كل مشهد فيه جملة واحدة. عايزة حوار أطول؟ زوّدي مشهد وكمّلي عليه.</p>
+    </div>
+
+    <div class="actions">
+      <button id="btnSave" class="act">💾 حفظ</button>
+      <button id="btnExport" class="act">⬇ تصدير</button>
+      <button id="btnImport" class="act">⬆ استيراد</button>
+      <button id="btnShare" class="act">🔗 رابط الفيلم</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <textarea id="shareOut" rows="2" class="shareout" readonly placeholder="رابط الفيلم هيظهر هنا"></textarea>
+    <p class="hint small">شغلك بيتحفظ لوحده على الجهاز، والتصدير بياخد نسخة تحتفظي بيها.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>مشروع <b>my-first-project</b> - أول فيلم كرتوني. الصورة والكادر والمشاهد كلها من غير أي مكتبات خارجية.</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
 </body>
-</html> 
+</html>
